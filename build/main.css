@@ -1,0 +1,143 @@
+:root {
+	/* Modern neutral / blue-teal palette */
+		--bpl-navy: #0f2430; /* deep charcoal-blue */
+		--bpl-blue: #1760a8; /* primary muted blue */
+		--bpl-blue-2: #0f4a78; /* deeper primary */
+		--bpl-green: #1aa69c; /* fresh teal accent */
+		--bpl-gold: #cfa14a; /* warm accent */
+		--bpl-cream: #f7f9fb; /* very light neutral */
+		--bpl-ink: #0f2430; /* primary text */
+		--bpl-muted: #6b7b8b; /* soft muted slate */
+		--bpl-line: rgba(15, 36, 48, 0.06);
+		--bpl-shadow: 0 18px 44px rgba(15, 36, 48, 0.06);
+	--bpl-radius-xl: 30px;
+	--bpl-radius-lg: 22px;
+	--bpl-radius-md: 16px;
+	--bpl-radius-sm: 12px;
+	--bpl-max-width: 1240px;
+	--bpl-header-height: 84px;
+	--bpl-font-display: 'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif;
+	--bpl-font-body: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* Accent tokens for UI polish */
+:root {
+    --bpl-accent: var(--bpl-blue);
+    --bpl-surface: #ffffff;
+    --bpl-muted-2: rgba(91, 106, 127, 0.72);
+    --bpl-focus: rgba(27, 69, 212, 0.18);
+    --bpl-input-bg: rgba(255,255,255,0.92);
+    --bpl-border-strong: rgba(16,32,51,0.12);
+}
+
+/* Update accent tokens to match refreshed palette */
+:root {
+	--bpl-accent: var(--bpl-blue);
+	--bpl-accent-2: var(--bpl-blue-2);
+	--bpl-surface: var(--bpl-cream);
+	--bpl-muted-2: rgba(107,123,139,0.64);
+	--bpl-focus: rgba(79,125,248,0.12);
+	--bpl-input-bg: rgba(255,255,255,0.96);
+	--bpl-border-strong: rgba(11,33,64,0.06);
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+html {
+	scroll-behavior: smooth;
+}
+
+html, body {
+	font-family: var(--bpl-font-body);
+	color: var(--bpl-ink);
+	background: linear-gradient(180deg, var(--bpl-surface) 0%, #f3f6f8 100%);
+	line-height: 1.6;
+}
+
+/* Base sizing and smoothing */
+html { font-size: 16px; }
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+/* Links */
+/* Force links to primary blue to avoid theme overrides */
+a { color: var(--bpl-blue) !important; transition: color .18s ease, opacity .12s ease; }
+a:hover { color: var(--bpl-blue-2) !important; text-decoration: none; opacity: 0.95; }
+
+body {
+    margin: 0;
+}
+body, p, li, a, input, textarea { font-family: var(--bpl-font-body) !important; color: var(--bpl-ink); }
+
+img {
+	max-width: 100%;
+	height: auto;
+	display: block;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.container {
+	width: min(calc(100% - 32px), var(--bpl-max-width));
+	margin: 0 auto;
+}
+
+.section {
+	padding: 96px 0;
+	position: relative;
+}
+
+/* Emergency header & logo fixes — appended to ensure sane layout */
+.site-header {
+	height: auto !important;
+	min-height: var(--bpl-header-height) !important;
+	background: var(--bpl-surface) !important;
+}
+.site-header .site-header__inner {
+	display: flex !important;
+	align-items: center !important;
+	justify-content: space-between !important;
+	gap: 20px !important;
+	padding: 12px 16px !important;
+	width: 100%;
+	box-sizing: border-box;
+}
+.site-branding, .site-branding__link { display: flex; align-items: center; }
+.site-branding__logo, .site-branding img, .site-branding__link img {
+	max-height: 92px !important;
+	max-width: 340px !important;
+	width: auto !important;
+	height: auto !important;
+	object-fit: contain !important;
+}
+@media (min-width: 1024px) {
+	.site-branding__logo, .site-branding img { max-height: 104px !important; }
+}
+.site-nav { display: flex !important; flex: 1 1 auto; min-width: 0; justify-content: center !important; }
+
+.site-header .site-nav .site-nav__menu {
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 16px !important;
+	width: max-content !important;
+	margin: 0 auto !important;
+	flex-wrap: nowrap !important;
+	white-space: nowrap;
+	flex: 0 0 auto !important;
+}
+
+.site-header .site-nav .site-nav__menu > li {
+	flex: 0 0 auto !important;
+}
+.site-header .btn { margin-left: 12px !important; }
+.site-header .btn--whatsapp,
+.site-header .btn.btn--whatsapp {
+	white-space: nowrap !important;
+}
+
+/* Content spacing reset */
+.site-content { margin-top: 0 !important; }
+

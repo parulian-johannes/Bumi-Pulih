@@ -1,0 +1,5 @@
+BPL_ADMIN_CREDENTIALS.txt
+*.bak
+node_modules/
+.env
+.env.*
